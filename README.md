@@ -260,3 +260,7 @@ Tested from live responses on 2026-03-18.
 
 - This project depends on the target website structure. If selectors change, scraper updates are required.
 - Use responsibly and respect the target site's Terms of Service.
+
+## License
+
+MIT
