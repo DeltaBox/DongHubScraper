@@ -31,7 +31,8 @@ export interface EpisodeDetail {
     title: string;
     servers: {
         name: string;
-        iframe: string;
+        type: 'embed';
+        embedUrl: string;
     }[];
     prevEpisode?: string;
     nextEpisode?: string;

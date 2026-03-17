@@ -103,7 +103,7 @@ export class DonghubScraper {
         const $ = cheerio.load(html);
 
         const title = $('.entry-title').text().trim();
-        const servers: { name: string; iframe: string }[] = [];
+        const servers: { name: string; type: 'embed'; embedUrl: string }[] = [];
 
         $('select.mirror option').each((_, el) => {
             const $el = $(el);
@@ -114,7 +114,7 @@ export class DonghubScraper {
                     const decoded = Buffer.from(value, 'base64').toString('utf-8');
                     const iframeMatch = decoded.match(/src="([^"]+)"/);
                     if (iframeMatch) {
-                        servers.push({ name, iframe: iframeMatch[1] });
+                        servers.push({ name, type: 'embed', embedUrl: iframeMatch[1] });
                     }
                 } catch (e) {
                     // Ignore decoding errors for non-base64 placeholders

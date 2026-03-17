@@ -26,7 +26,8 @@ async function testStreaming() {
             console.log('\nFound Streaming Servers:');
             epDetail.servers.forEach((server, index) => {
                 console.log(`[${index + 1}] Server: ${server.name}`);
-                console.log(`    Iframe Link: ${server.iframe}`);
+                console.log(`    Type: ${server.type}`);
+                console.log(`    Embed URL: ${server.embedUrl}`);
             });
         } else {
             console.log('\nNo streaming servers found. The links might be protected or stored differently for this post.');

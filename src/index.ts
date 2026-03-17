@@ -9,7 +9,9 @@ app.get('/', (req: Request, res: Response) => {
     res.json({
         name: 'Donghub API',
         endpoints: [
+            '/latest',
             '/latest/:page',
+            '/anime',
             '/anime/:page',
             '/series/:slug',
             '/episode/:slug',
@@ -18,7 +20,7 @@ app.get('/', (req: Request, res: Response) => {
     });
 });
 
-app.get('/latest/:page?', async (req: Request, res: Response) => {
+async function handleLatest(req: Request, res: Response) {
     try {
         const pageStr = req.params.page as string;
         const page = parseInt(pageStr) || 1;
@@ -27,9 +29,9 @@ app.get('/latest/:page?', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: 'Failed to fetch latest anime' });
     }
-});
+}
 
-app.get('/anime/:page?', async (req: Request, res: Response) => {
+async function handleAnime(req: Request, res: Response) {
     try {
         const pageStr = req.params.page as string;
         const page = parseInt(pageStr) || 1;
@@ -38,7 +40,12 @@ app.get('/anime/:page?', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: 'Failed to fetch series list' });
     }
-});
+}
+
+app.get('/latest', handleLatest);
+app.get('/latest/:page', handleLatest);
+app.get('/anime', handleAnime);
+app.get('/anime/:page', handleAnime);
 
 app.get('/series/:slug', async (req: Request, res: Response) => {
     try {
